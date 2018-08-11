@@ -1,5 +1,3 @@
-# Adding Domains
-
 ### Set up  DNS
 Purchase your phishing domain from your favorite registrar and go to your DNS settings. Then add two 'A' records for '@' and '*' and point them to the IP address of your Humble Chameleon server. The purpose of these records is to ensure that all subdomains of our phishing domain, as well as the domain itself, will resolve to our Humble Chameleon server. Once DNS is correctly resolving your domain, you can issue a LetsEncrypt cert for the domain.
 
