@@ -1,5 +1,3 @@
-# Getting Started
-
 ### Requirements
 Humble Chameleon was written on, and designed specifically for Kali Linux. The installation scripts may work on other Linux distributions but no guarantees. Best to just set up a Kali server.
 
