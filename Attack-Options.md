@@ -20,9 +20,26 @@ Add 'config' to any portion of the URL to access the configuration page. Here, y
 This is 'phishing_domain.com' in the template. You should swap this out for your phishing domain. Do not include a subdomain here. Subdomains are determined by each web request.
 
 #### primary_target:
+This is the domain that you will hide your phishing activities. You should chose a domain that does not have any malicious content on it. Scanners and web crawlers will be presented content from this domain. Ideally, we can set up the primary target weeks before the attack and attempt the get the domain categorized.
 #### secondary_target:
+This is the domain that you want to target during the phishing attack.
 #### replacements:
+This is an optional set of key:value pairs that allows you to make additional string replacements on all text content returned by the target server. For instance, some web services interact with multiple domains as part of the login process. In these cases, we can replace every reference to the second domain involved in the login process with references to another Humble Chameleon domain. We can then set up the second Humble Chameleon domain to field queries for the second login domain.
 #### custom_headers:
+This is an optional set of key:value pairs that allows you to set your own custom HTTP headers on all response returned from the phishing domain. Useful for setting headers like "Access-Control-Allow-Origin" if need be.
 #### snitch:
+The snitch is a search string that allows us to stop performing the man-in-the-middle attack in order to prevent users from killing the sessions we've gathered. You should set the 'redirect_url' to the legitimate login URL of the service you are attacking. This will give the user the impression that they have logged off of the service, when in reality, they have simply been redirected to a domain that they never logged into.
 #### url_search:
+This is a string that lets Humble Chameleon know that the request has come from from a phishing victim. A simple example would be to set the 'search_string' to the subdomain that you want to attack. However, this could result in the domain being burned by automated scanners that are looking for phishing sites. A better option is to set the 'search_string' to either a portion of the login URL for the service we are targeting, or a custom GET parameter that is added to each phishing link:
+
+'search_string':'auth/logon'
+```
+https://webmail.phishy.com/owa/auth/logon.aspx
+```
+'search_string':'custom_param'
+```
+https://webmail.phishy.com/owa/auth/logon.aspx?custom_param
+```
+In both cases, Humble Chameleon can only detect the correct target for the first HTTP request. Therefore, we need to tag the victim's browser by using an 'evil_cookie'. In the 'url_search' section, set the 'set_cookie' switch to true.
 #### cookie_search:
+This is a custom cookie that we can set to tag the browsers of phishing victims. After setting this cookie, the victim's browser will present it to our server along with all further requests. In this way, we can detect the correct target for these requests. The evil_cookie (and admin_cookie BTW) is stripped from all requests before forwarding on to the target server. This ensures that all traffic from our server to the target web server looks like legitimate web traffic.
