@@ -47,3 +47,7 @@ In both cases, Humble Chameleon can only detect the correct target for the first
 This is a custom cookie that we can set to tag the browsers of phishing victims. After setting this cookie, the victim's browser will present it to our server along with all further requests. In this way, we can detect the correct target for these requests. The evil_cookie (and admin_cookie BTW) is stripped from all requests before forwarding on to the target server. This ensures that all traffic from our server to the target web server looks like legitimate web traffic.
 ### TODO
 Add other triggers besides url_search. IP whitelisting and user agent search may be useful.
+
+Add a wwwroot option to serve payloads directly from Humble Chameleon server.
+
+Add script injection option to aid in payload injection alongside legitimate content.
