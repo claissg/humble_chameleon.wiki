@@ -5,6 +5,8 @@ https://www.phishy.com/longurlsearchstring
 ```
 Once used, this URL will stop working. If you need to issue the admin cookie to other devices, to invite others to your campaign or check logs from your phone, then you can manually set the 'set_admin' 'switch' back to 'true' in the admin_config.json and restart the Humble Chameleon server. This design allows you to share access to Humble Chameleon without the need to give full access to your server.
 
+NOTE: While the admin_cookie is set, Humble Chameleon ignores cookies for the admin device. This keeps the logs more clean but can effect testing. Use a separate, 'victim' device for testing session captures.
+
 ### Access page
 Add 'access' to any portion of the URL in order to view the access logs for your Humble Chameleon server. This is designed to mirror the real-time console output of the tool.
 
